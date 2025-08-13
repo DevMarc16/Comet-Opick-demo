@@ -3,7 +3,8 @@
     "allow": [
       "WebFetch(domain:www.comet.com)",
       "Bash(npm install:*)",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "Bash(npm run dev:*)"
     ],
     "deny": [],
     "ask": []
