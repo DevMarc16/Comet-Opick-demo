@@ -1,0 +1,443 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Hacker Theme Colors */
+  --background: #0a0e14;
+  --background-secondary: #1a1f2e;
+  --background-tertiary: #2a2f3e;
+  --foreground: #00ff41;
+  --foreground-secondary: #00cc33;
+  --foreground-muted: #00aa2a;
+  --text-primary: #ffffff;
+  --text-secondary: #b8bcc8;
+  --text-muted: #6c7293;
+  
+  /* Neon Colors */
+  --neon-green: #00ff41;
+  --neon-cyan: #00ffff;
+  --neon-pink: #ff0080;
+  --neon-orange: #ff6600;
+  --neon-purple: #8a2be2;
+  --neon-yellow: #ffff00;
+  
+  /* Terminal Colors */
+  --terminal-bg: #0c1117;
+  --terminal-border: #1a2332;
+  --terminal-text: #00ff41;
+  --terminal-prompt: #ff0080;
+  --terminal-error: #ff3366;
+  --terminal-warning: #ffaa00;
+  
+  /* Cyberpunk Gradients */
+  --gradient-primary: linear-gradient(135deg, #00ff41 0%, #00cc33 50%, #009926 100%);
+  --gradient-secondary: linear-gradient(135deg, #00ffff 0%, #0080ff 50%, #4000ff 100%);
+  --gradient-accent: linear-gradient(135deg, #ff0080 0%, #8a2be2 50%, #4b0082 100%);
+  --gradient-hacker: linear-gradient(90deg, #0a0e14 0%, #1a2332 25%, #2a3f5f 50%, #1a2332 75%, #0a0e14 100%);
+  
+  /* Shadows & Effects */
+  --shadow-neon: 0 0 20px var(--neon-green);
+  --shadow-neon-pink: 0 0 20px var(--neon-pink);
+  --shadow-neon-cyan: 0 0 20px var(--neon-cyan);
+  --shadow-terminal: 0 0 50px rgba(0, 255, 65, 0.3);
+  --shadow-elevated: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: 'JetBrains Mono', var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Matrix Rain Background */
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--background) 0%, #0d1421 50%, var(--background) 100%);
+}
+
+.matrix-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 98px,
+      rgba(0, 255, 65, 0.03) 100px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 98px,
+      rgba(0, 255, 65, 0.03) 100px
+    );
+  animation: matrixScroll 20s linear infinite;
+}
+
+@keyframes matrixScroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100px); }
+}
+
+/* Terminal/Hacker UI Components */
+.terminal {
+  background: var(--terminal-bg);
+  border: 1px solid var(--terminal-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-terminal);
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  overflow: hidden;
+  min-height: fit-content;
+}
+
+.terminal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--terminal-border);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.terminal::after {
+  content: '● ● ●';
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  color: var(--neon-pink);
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.terminal-content {
+  padding: 38px 16px 16px;
+  color: var(--terminal-text);
+  line-height: 1.5;
+}
+
+.terminal-prompt::before {
+  content: 'user@system:~$ ';
+  color: var(--terminal-prompt);
+  font-weight: 600;
+}
+
+/* Neon Glow Effects */
+.neon-glow {
+  box-shadow: var(--shadow-neon);
+  text-shadow: 0 0 10px var(--neon-green);
+}
+
+.neon-glow-pink {
+  box-shadow: var(--shadow-neon-pink);
+  text-shadow: 0 0 10px var(--neon-pink);
+}
+
+.neon-glow-cyan {
+  box-shadow: var(--shadow-neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.neon-border {
+  border: 1px solid var(--neon-green);
+  box-shadow: 
+    inset 0 0 20px rgba(0, 255, 65, 0.1),
+    0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+.neon-text {
+  color: var(--neon-green);
+  text-shadow: 
+    0 0 5px var(--neon-green),
+    0 0 10px var(--neon-green),
+    0 0 15px var(--neon-green);
+}
+
+.neon-text-pink {
+  color: var(--neon-pink);
+  text-shadow: 
+    0 0 5px var(--neon-pink),
+    0 0 10px var(--neon-pink),
+    0 0 15px var(--neon-pink);
+}
+
+.neon-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 
+    0 0 5px var(--neon-cyan),
+    0 0 10px var(--neon-cyan),
+    0 0 15px var(--neon-cyan);
+}
+
+/* Cyberpunk Glass Morphism */
+.cyber-glass {
+  background: rgba(26, 31, 46, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  box-shadow: 
+    inset 0 1px 0 rgba(0, 255, 65, 0.1),
+    0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.cyber-glass-pink {
+  background: rgba(26, 31, 46, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 0, 128, 0.2);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 0, 128, 0.1),
+    0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Animated Gradient Backgrounds */
+.hacker-gradient {
+  background: var(--gradient-hacker);
+  background-size: 200% 200%;
+  animation: hackerShift 8s ease infinite;
+}
+
+.cyber-gradient {
+  background: linear-gradient(-45deg, var(--background), var(--background-secondary), var(--background-tertiary), var(--background-secondary));
+  background-size: 400% 400%;
+  animation: cyberShift 12s ease infinite;
+}
+
+@keyframes hackerShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes cyberShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glitch Effects */
+.glitch {
+  position: relative;
+  animation: glitch 2s infinite linear alternate-reverse;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-top 1s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+  color: var(--neon-cyan);
+}
+
+.glitch::after {
+  animation: glitch-bottom 1.5s infinite linear alternate-reverse;
+  clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+  color: var(--neon-pink);
+}
+
+@keyframes glitch {
+  0%, 98%, 100% { transform: translate(0); }
+  99% { transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch-top {
+  0%, 98%, 100% { transform: translate(0); }
+  99% { transform: translate(-2px, -2px); }
+}
+
+@keyframes glitch-bottom {
+  0%, 98%, 100% { transform: translate(0); }
+  99% { transform: translate(2px, 2px); }
+}
+
+/* Typing Animation */
+.typing {
+  border-right: 2px solid var(--neon-green);
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { border-color: var(--neon-green); }
+  51%, 100% { border-color: transparent; }
+}
+
+/* Scan Lines Effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 65, 0.03),
+    rgba(0, 255, 65, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  animation: scanline 2s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Floating Animation */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Pulse Effects */
+.pulse-neon {
+  animation: pulseNeon 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseNeon {
+  from {
+    text-shadow: 
+      0 0 5px var(--neon-green),
+      0 0 10px var(--neon-green),
+      0 0 15px var(--neon-green),
+      0 0 20px var(--neon-green);
+  }
+  to {
+    text-shadow: 
+      0 0 2px var(--neon-green),
+      0 0 5px var(--neon-green),
+      0 0 8px var(--neon-green),
+      0 0 12px var(--neon-green);
+  }
+}
+
+/* Button Styles */
+.btn-cyber {
+  background: transparent;
+  border: 2px solid var(--neon-green);
+  color: var(--neon-green);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-cyber::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.btn-cyber:hover {
+  box-shadow: var(--shadow-neon);
+  text-shadow: 0 0 10px var(--neon-green);
+  transform: translateY(-2px);
+}
+
+.btn-cyber:hover::before {
+  left: 100%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 4px;
+  border: 1px solid var(--neon-green);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-green);
+  box-shadow: var(--shadow-neon);
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Loading Spinner */
+.spinner-cyber {
+  border: 2px solid transparent;
+  border-top: 2px solid var(--neon-green);
+  border-right: 2px solid var(--neon-cyan);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Selection Styles */
+::selection {
+  background: rgba(0, 255, 65, 0.3);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background: rgba(0, 255, 65, 0.3);
+  color: var(--text-primary);
+}
